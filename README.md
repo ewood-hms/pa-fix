@@ -2,7 +2,7 @@
 
 ## Quick fix (one line)
 
-    curl -fsSL https://raw.githubusercontent.com/ewood-hms/pa-fix/main/pa-fix.sh -o /tmp/pa-fix.sh && sudo bash /tmp/pa-fix.sh apply
+    curl -fsSL https://raw.githubusercontent.com/ewood-hms/pa-fix/main/pa-fix.sh -o ~/Downloads/pa-fix.sh && sudo bash ~/Downloads/pa-fix.sh apply
 
 Downloads the script, backs up the GlobalProtect plist, and sets `RunAtLoad` and `KeepAlive` to `false`.
 
@@ -26,11 +26,13 @@ A small macOS helper that disables auto-start for the GlobalProtect (Palo Alto)
 ### 1. Download the script
 Using git:
 
+    cd ~/Downloads
     git clone https://github.com/ewood-hms/pa-fix.git
     cd pa-fix
 
 No git? Download just the script:
 
+    cd ~/Downloads
     curl -LO https://raw.githubusercontent.com/ewood-hms/pa-fix/main/pa-fix.sh
 
 ### 2. Make it executable
