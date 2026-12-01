@@ -1,10 +1,10 @@
 # pa-fix
 
-## Commit & push changes (one-liner)
+## Quick fix (one line)
 
-    git add -A && git commit -m "Describe your change" && git push
+    curl -fsSL https://raw.githubusercontent.com/ewood-hms/pa-fix/main/pa-fix.sh -o /tmp/pa-fix.sh && sudo bash /tmp/pa-fix.sh apply
 
-Run this from inside the repo folder. Change the message in quotes each time.
+Downloads the script, backs up the GlobalProtect plist, and sets `RunAtLoad` and `KeepAlive` to `false`.
 
 ## About
 
