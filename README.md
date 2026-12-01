@@ -1,5 +1,13 @@
 # pa-fix
 
+## Commit & push changes (one-liner)
+
+    cd ~/Claude/global-protect && git add -A && git commit -m "Describe your change" && git push
+
+Change the message in quotes each time.
+
+## About
+
 A small macOS helper that disables auto-start for the GlobalProtect (Palo Alto)
 `pangpa` launch agent by setting `RunAtLoad` and `KeepAlive` to `false` in:
 
