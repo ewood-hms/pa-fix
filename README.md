@@ -33,7 +33,7 @@ Using git:
 No git? Download just the script:
 
     cd ~/Downloads
-    curl -LO https://raw.githubusercontent.com/ewood-hms/pa-fix/main/pa-fix.sh
+    curl -LO https://raw.githubusercontent.com/ewood-hms/pa-fix/main/pa-fix.sh && chmod +x pa-fix.sh
 
 ### 2. Make it executable
 
