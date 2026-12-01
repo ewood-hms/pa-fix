@@ -2,9 +2,9 @@
 
 ## Commit & push changes (one-liner)
 
-    cd ~/Claude/global-protect && git add -A && git commit -m "Describe your change" && git push
+    git add -A && git commit -m "Describe your change" && git push
 
-Change the message in quotes each time.
+Run this from inside the repo folder. Change the message in quotes each time.
 
 ## About
 
