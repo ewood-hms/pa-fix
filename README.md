@@ -1,16 +1,77 @@
 # pa-fix
 
-Small macOS helper that sets `RunAtLoad` and `KeepAlive` to `false` in the
-GlobalProtect launch agent (`/Library/LaunchAgents/com.paloaltonetworks.gp.pangpa.plist`).
+A small macOS helper that disables auto-start for the GlobalProtect (Palo Alto)
+`pangpa` launch agent by setting `RunAtLoad` and `KeepAlive` to `false` in:
 
-`com.paloaltonetworks.gp.pangpa.plist` in this repo is the original reference copy.
+    /Library/LaunchAgents/com.paloaltonetworks.gp.pangpa.plist
 
-## Usage
+> **Use on test systems only.** GlobalProtect upgrades may overwrite the plist.
+> If your VPN is managed by IT, check policy before changing it.
 
-    sudo ./pa-fix.sh status    # show current plist
-    sudo ./pa-fix.sh apply     # back up, stop agent, set keys to false, lint
-    sudo ./pa-fix.sh restore   # put the original back
+## Requirements
+- macOS with GlobalProtect installed
+- Admin account (the script uses `sudo`)
+- `git` (comes with Xcode Command Line Tools: `xcode-select --install`)
 
-## Notes
-- Test systems only. GlobalProtect upgrades may overwrite the plist.
-- If the VPN is managed by IT, check policy before changing it.
+## Step-by-step
+
+### 1. Download the script
+Using git:
+
+    git clone https://github.com/ewood-hms/pa-fix.git
+    cd pa-fix
+
+No git? Download just the script:
+
+    curl -LO https://raw.githubusercontent.com/ewood-hms/pa-fix/main/pa-fix.sh
+
+### 2. Make it executable
+
+    chmod +x pa-fix.sh
+
+If macOS blocks it, clear the quarantine flag:
+
+    xattr -d com.apple.quarantine pa-fix.sh
+
+### 3. Check the current settings
+
+    sudo ./pa-fix.sh status
+
+Look for `RunAtLoad` and `KeepAlive` set to `true`.
+
+### 4. Apply the fix
+
+    sudo ./pa-fix.sh apply
+
+This will:
+1. Back up the original plist to `com.paloaltonetworks.gp.pangpa.plist.bak`
+2. Stop the running agent
+3. Set `RunAtLoad` and `KeepAlive` to `false`
+4. Validate the file with `plutil -lint`
+
+### 5. Verify
+
+    sudo ./pa-fix.sh status
+
+Both keys should now show `false`. Log out and back in (or reboot) to confirm
+the agent no longer launches on its own.
+
+### 6. Undo (if needed)
+
+    sudo ./pa-fix.sh restore
+
+This puts the backed-up original plist back in place.
+
+## Commands
+
+| Command                    | What it does                              |
+|----------------------------|-------------------------------------------|
+| `sudo ./pa-fix.sh status`  | Show the current plist                    |
+| `sudo ./pa-fix.sh apply`   | Back up, stop agent, set keys to `false`  |
+| `sudo ./pa-fix.sh restore` | Restore the original plist from backup    |
+
+## Manual one-liner (no script)
+
+    sudo sed -i '' 's|<true/>|<false/>|g' /Library/LaunchAgents/com.paloaltonetworks.gp.pangpa.plist
+
+Note this flips every `<true/>` in the file, so back it up first.
