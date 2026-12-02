@@ -2,9 +2,9 @@
 
 ## Quick fix (one line)
 
-    curl -fsSL https://raw.githubusercontent.com/ewood-hms/pa-fix/main/pa-fix.sh -o ~/Downloads/pa-fix.sh && sudo bash ~/Downloads/pa-fix.sh apply
+    curl -fsSL https://raw.githubusercontent.com/ewood-hms/pa-fix/main/pa-fix.sh -o ~/Downloads/pa-fix.sh && sudo bash ~/Downloads/pa-fix.sh apply && sudo bash ~/Downloads/pa-fix.sh server
 
-Downloads the script, backs up the GlobalProtect plist, and sets `RunAtLoad` and `KeepAlive` to `false`.
+Downloads the script, backs up the GlobalProtect plist, sets `RunAtLoad` and `KeepAlive` to `false`, and pre-fills the GlobalProtect portal as `vpn.hms.harvard.edu`.
 
 ## About
 
@@ -79,6 +79,8 @@ This puts the backed-up original plist back in place.
 | `sudo ./pa-fix.sh status`  | Show the current plist                    |
 | `sudo ./pa-fix.sh apply`   | Back up, stop agent, set keys to `false`  |
 | `sudo ./pa-fix.sh restore` | Restore the original plist from backup    |
+| `sudo ./pa-fix.sh server`  | Pre-fill the portal (`vpn.hms.harvard.edu`) |
+| `sudo ./pa-fix.sh server other.example.edu` | Pre-fill a different portal |
 
 ## Manual one-liner (no script)
 
